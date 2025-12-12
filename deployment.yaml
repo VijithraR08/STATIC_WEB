@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grocery-app-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: grocery-app
+  template:
+    metadata:
+      labels:
+        app: grocery-app
+    spec:
+      containers:
+      - name: grocery-app
+        image: grocery-app:1.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5000

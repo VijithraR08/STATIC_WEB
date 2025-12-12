@@ -1,0 +1,29 @@
+{
+  "family": "grocery-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::938674806361:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "grocery-container",
+      "image": "938674806361.dkr.ecr.ap-south-1.amazonaws.com/grocery-app:1.0",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 5000,
+          "protocol": "tcp"
+        }
+      ],
+      "logConfiguration": {
+      "logDriver": "awslogs",
+      "options": {
+        "awslogs-group": "/ecs/grocery-task",
+        "awslogs-region": "ap-south-1",
+        "awslogs-stream-prefix": "ecs"
+      }
+    }
+    }
+  ]
+}
